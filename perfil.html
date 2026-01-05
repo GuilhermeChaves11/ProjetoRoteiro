@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definições de Perfil | Madeira Explore</title>
+    <link rel="stylesheet" href="perfilstyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="perfil-page">
+
+  <header>
+    <nav class="navbar">
+        <div class="logo">Madeira<span>Explore</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="lugares.html">Lugares</a></li>
+            <li><a href="atividades.html">Experiências</a></li>
+            <li><a href="blog.html">Inspiração de Viagem</a></li>
+            <li><a href="perfil.html" class="active">Perfil</a></li>
+            
+        </ul>
+        <div class="theme-toggle">
+            <button id="mode-btn">🌙</button>
+        </div>
+    </nav>
+</header>
+
+    <main class="container perfil-container">
+        <aside class="sidebar">
+            <div class="profile-header">
+                <div class="profile-pic">MD</div>
+                <h3>O meu Perfil</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" onclick="abrirSessao('preferencias', this)">Definições Gerais</li>
+                <li onclick="abrirSessao('dados', this)">Dados Pessoais</li>
+                <li onclick="abrirSessao('privacidade', this)">Privacidade</li>
+                <li onclick="abrirSessao('ajuda', this)">Centro de Ajuda</li>
+            </ul>
+        </aside>
+
+        <section class="content-area">
+            <div id="preferencias" class="tab-pane active">
+                <h2>Preferências</h2>
+                <div class="input-box">
+                    <label>Idioma do Website</label>
+                    <select id="idioma">
+                        <option value="pt">Português (PT)</option>
+                        <option value="en">English (EN)</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <label>Moeda de Pagamento</label>
+                    <select>
+                        <option>Euro (€)</option>
+                        <option>Dólar ($)</option>
+                        <option>Libra (£)</option>
+                    </select>
+                </div>
+                <button class="btn-save" onclick="salvarConfig()">Aplicar Preferências</button>
+            </div>
+
+            <div id="dados" class="tab-pane">
+                <h2>Dados Pessoais</h2>
+                <div class="input-box">
+                    <label>Bio / Apresentação</label>
+                    <textarea placeholder="Conte-nos sobre o seu estilo de viagem..."></textarea>
+                </div>
+                <div class="grid-form">
+                    <div class="input-box">
+                        <label>Morada</label>
+                        <input type="text" placeholder="Rua, Cidade, CP">
+                    </div>
+                    <div class="input-box">
+                        <label>Contacto Telefónico</label>
+                        <input type="tel" placeholder="+351 ...">
+                    </div>
+                </div>
+                <div class="input-box">
+                    <label>Documento de Identificação</label>
+                    <input type="text" placeholder="Número do CC ou Passaporte">
+                </div>
+                <button class="btn-save" onclick="salvarConfig()">Guardar Dados</button>
+            </div>
+
+            <div id="privacidade" class="tab-pane">
+                <h2>Privacidade</h2>
+                <div class="check-box">
+                    <input type="checkbox" id="c1" checked>
+                    <label for="c1">Autorizo o processamento de dados para reservas.</label>
+                </div>
+                <div class="check-box">
+                    <input type="checkbox" id="c2">
+                    <label for="c2">Desejo receber emails promocionais.</label>
+                </div>
+                <div class="check-box">
+                    <input type="checkbox" id="c3">
+                    <label for="c3">Aderir à Lista Alumni (Viajantes Frequentes).</label>
+                </div>
+            </div>
+
+            <div id="ajuda" class="tab-pane">
+                <h2>Ajuda e Contactos</h2>
+                <div class="help-grid">
+                    <div class="help-card">
+                        <h4>Contacto Direto</h4>
+                        <p>Linha 24h: 291 000 000</p>
+                    </div>
+                    <div class="help-card">
+                        <h4>Suporte Técnico</h4>
+                        <p>suporte@madeiraexplore.pt</p>
+                    </div>
+                </div>
+                <button class="btn-save" style="background: #27ae60;">Falar com Operador</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="logo">
+                <span style="color: #c44536;">Madeira</span><span style="color: #2d5a27;">Explore</span>
+            </a>
+            <p>Descubra o melhor da ilha.</p>
+        </div>
+
+        <nav class="footer-nav">
+            <a href="index.html">Início</a>
+            <a href="#experiencias">Experiências</a>
+            <a href="#blog">Blog</a>
+            <a href="checkout.html">Meu Roteiro</a>
+        </nav>
+
+        <div class="footer-bottom">
+            &copy; 2026 MadeiraExplore. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<style>
+    .main-footer {
+        background-color: #ffffff;
+        padding: 40px 20px 20px;
+        border-top: 1px solid #eee;
+        margin-top: 50px;
+        transition: 0.3s;
+    }
+
+    /* Adaptação para Dark Mode */
+    body.dark-mode .main-footer {
+        background-color: #1a1a1a;
+        border-color: #333;
+        color: white;
+    }
+
+    .footer-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-logo { text-align: center; }
+    
+    .footer-logo p { 
+        font-size: 14px; 
+        color: #666; 
+        margin-top: 5px; 
+    }
+    body.dark-mode .footer-logo p { color: #aaa; }
+
+    .footer-nav {
+        display: flex;
+        gap: 25px;
+    }
+
+    .footer-nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+    body.dark-mode .footer-nav a { color: #eee; }
+
+    .footer-nav a:hover { color: #c44536; }
+
+    .footer-bottom {
+        font-size: 12px;
+        color: #999;
+        border-top: 1px solid #eee;
+        width: 100%;
+        padding-top: 20px;
+        text-align: center;
+    }
+    body.dark-mode .footer-bottom { border-color: #333; }
+
+    /* Responsivo para telemóveis */
+    @media (max-width: 600px) {
+        .footer-nav { flex-direction: column; align-items: center; gap: 10px; }
+    }
+</style>
+
+    <script src="perfil.js"></script>
+</body>
+</html>

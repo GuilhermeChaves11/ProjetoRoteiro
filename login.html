@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MadeiraExplore</title>
+    <style>
+        :root {
+            --logo-red: #c44536;
+            --logo-green: #2d5a27;
+            --action-orange: #c44536;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://cdn.inovtravel.com/deals/us-madeira-terceira-sao-miguel-car/fs-ltr63l-tthmnq-7oxt6d-the-capital-of-madeira-island-funchal-city-2025-02-18-23-57-28-utc.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            display: block;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        .logo .red { color: var(--logo-red); }
+        .logo .green { color: var(--logo-green); }
+
+        h2 { color: #1a1a1a; font-size: 22px; margin-bottom: 8px; }
+        p { color: #555; font-size: 14px; margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 18px; text-align: left; }
+
+        label { 
+            font-size: 13px; 
+            font-weight: 600; 
+            color: #333; 
+            margin-left: 5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: white;
+            font-size: 14px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--logo-green);
+            box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--action-orange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(196, 69, 54, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #a3382c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 69, 54, 0.4);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-text a {
+            color: var(--logo-green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <a href="index.html" class="logo">
+            <span class="red">Madeira</span><span class="green">Explore</span>
+        </a>
+        
+        <h2>Bem-vindo de volta</h2>
+        <p>Aceda ao seu plano para o novo ano.</p>
+        
+        <form action="index.html">
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" placeholder="exemplo@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Palavra-passe</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-submit">Entrar na Conta</button>
+        </form>
+
+        <div class="footer-text">
+            Ainda não tem conta? <a href="#">Criar conta</a>
+        </div>
+    </div>
+
+
+        
+</body>
+</html>

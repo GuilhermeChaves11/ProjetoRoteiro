@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Inspiração | Madeira Explore</title>
+    <link rel="stylesheet" href="blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    
+    :root {
+        --primary-red: #c63d2d;    /* Vermelho do cabeçalho */
+        --success-green: #27ae60;  /* Verde do botão finalizar */
+        --dark-blue: #2c3e50;      /* Cor do texto e total */
+    }
+
+    .blog-container { display: flex; flex-direction: column; gap: 50px; padding: 40px 0; }
+    .blog-post { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); position: relative; }
+    .blog-header-img { width: 100%; height: 400px; background-size: cover; background-position: center; }
+    .blog-content { padding: 30px; }
+    
+    /* Estilos das Gavetas (Drawers) Corrigidos */
+    .cart-sidebar { 
+        position: fixed; 
+        top: 0; 
+        right: -400px; 
+        width: 350px; 
+        height: 100%; 
+        background: white; 
+        box-shadow: -5px 0 15px rgba(0,0,0,0.2); 
+        z-index: 3000; /* Aumentado para ficar por cima de tudo */
+        transition: 0.4s; 
+        display: flex; 
+        flex-direction: column; 
+    }
+
+    .cart-sidebar.active { right: 0; }
+
+    /* CABEÇALHO VERMELHO (Como na imagem) */
+    .cart-header-styled { 
+        background-color: var(--primary-red); 
+        color: white; 
+        padding: 20px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+    }
+    
+    .cart-header-styled h3 { margin: 0; font-size: 1.2rem; }
+    .close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    .cart-body { flex: 1; overflow-y: auto; padding: 20px; }
+
+   
+    .cart-footer-styled { 
+        padding: 20px; 
+        border-top: 1px solid #eee; 
+        background: #f9f9f9;
+    }
+
+    .total-row { 
+        display: flex; 
+        justify-content: space-between; 
+        margin-bottom: 20px; 
+        font-size: 1.1rem; 
+        color: var(--dark-blue);
+    }
+
+    .btn-finalize { 
+        width: 100%; 
+        background-color: var(--success-green); 
+        color: white; 
+        border: none; 
+        padding: 15px; 
+        border-radius: 8px; 
+        font-weight: bold; 
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-finalize:hover { background-color: #219150; }
+
+    /* Itens dentro do carrinho */
+    .cart-item { 
+        display: flex; 
+        justify-content: space-between; 
+        padding: 10px 0; 
+        border-bottom: 1px dotted #ccc; 
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Madeira<span>Explore</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="lugares.html">Lugares</a></li>
+                <li><a href="atividades.html">Experiências</a></li>
+                <li><a href="blog.html" class="active">Inspiração de Viagem</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li class="nav-icons">
+                    <a href="#" id="fav-btn-nav">⭐ <span id="fav-count">0</span></a>
+                    <a href="#" id="cart-btn">🛒 <span id="cart-count">0</span></a>
+                </li>
+            </ul>
+            <div class="theme-toggle">
+                <button id="mode-btn">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="cart-drawer" class="cart-sidebar">
+    <div class="cart-header-styled">
+        <h3>O Meu Roteiro</h3>
+        <button id="close-cart" class="close-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-body">
+        </div>
+    <div class="cart-footer-styled">
+        <div class="total-row">
+            <strong>Total:</strong>
+            <strong id="cart-total">0.00€</strong>
+        </div>
+       <button class="btn-card" 
+        style="background: var(--secondary); color: white;" 
+        onclick="window.location.href='checkout.html'">
+    Finalizar Reserva
+</button>
+    </div>
+</div>
+
+<div id="fav-drawer" class="cart-sidebar">
+    <div class="cart-header-styled">
+        <h3>Os Meus Favoritos</h3>
+        <button id="close-fav" class="close-btn">&times;</button>
+    </div>
+    <div id="fav-items-list" class="cart-body">
+        <p class="empty-msg">Sem favoritos.</p>
+    </div>
+</div>
+
+    <main class="container">
+        <div class="section-header">
+            <h1>Inspiração de Viagem</h1>
+            <p>Os 12 guias essenciais para descobrir a ilha ao pormenor.</p>
+        </div>
+
+        <div class="blog-container">
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Nómadas')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://digitaltravelcouple.com/wp-content/uploads/2021/10/photospots-madeira-sao-lourenc%CC%A7o-1.jpg');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Tendências</span>
+                    <h2>Nómadas Digitais na Madeira</h2>
+                    <p><strong>Resumo:</strong> A ilha é o destino favorito para trabalho remoto.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Tour Co-working - 25€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Tour Nomada', 25)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Há internet rápida? Sim, fibra em toda a vila.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-1">
+                            <p><em>"A comunidade na Ponta do Sol é incrível!" - Pedro S.</em></p>
+                        </div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-1" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-1', 'list-1')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Miradouros')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://www.visitmadeira.com/media/urpmgimq/cabo-gir%C3%A3o-madeira-10.jpg?width=1920&height=1080&rnd=133245818086030000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Lugares</span>
+                    <h2>Miradouros Imperdíveis</h2>
+                    <p><strong>Resumo:</strong> As melhores vistas sobre o Atlântico.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Tour Jipe Miradouros - 45€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Tour Miradouros', 45)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Qual o melhor horário? O nascer do sol no Pico do Areeiro.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-2">
+                            <p><em>"O Skywalk do Cabo Girão dá vertigens!" - Maria L.</em></p>
+                        </div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-2" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-2', 'list-2')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Festas')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://visitmadeira.com/media/jbtby4hf/madeira-wine-festival-estreito055-francisco-correia.jpg?width=1920&height=1080&rnd=133270647136270000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Cultura</span>
+                    <h2>Festas e Arraiais</h2>
+                    <p><strong>Resumo:</strong> A alegria das tradições populares.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Noite de Arraial - 40€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Noite Arraial', 40)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Quando são? Principalmente de Julho a Setembro.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-3"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-3" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-3', 'list-3')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Gastronomia')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Gastronomia</span>
+                    <h2>Sabores da Madeira</h2>
+                    <p><strong>Resumo:</strong> O guia essencial do que comer.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Tour Gastronómico - 35€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Tour Comida', 35)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Qual a bebida típica? Poncha regional.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-4"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-4" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-4', 'list-4')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Trilhos')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://images.myguide-cdn.com/madeira/companies/hiking-madeira-levada-do-rei-and-the-majestic-laurissilva/large/hiking-madeira-levada-do-rei-and-the-majestic-laurissilva-6105149.jpg');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Aventura</span>
+                    <h2>Trilhos e Levadas</h2>
+                    <p><strong>Resumo:</strong> Caminhadas pelo coração da ilha.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Guia de Levada - 30€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Guia Levada', 30)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • É seguro? Use calçado adequado e lanterna.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-5"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-5" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-5', 'list-5')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Natureza')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://mymodernmet.com/wp/wp-content/uploads/2020/03/fanal-forest-albert-dros-7.jpg');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Natureza</span>
+                    <h2>Laurissilva e Fanal</h2>
+                    <p><strong>Resumo:</strong> A floresta mística da UNESCO.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Caminhada Fanal - 40€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Trilho Fanal', 40)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Onde fica? Planalto do Paúl da Serra.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-6"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-6" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-6', 'list-6')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Cultura')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=1200');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Cultura</span>
+                    <h2>Bordado e Vime</h2>
+                    <p><strong>Resumo:</strong> O artesanato tradicional da ilha.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Workshop Vime - 20€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Workshop Vime', 20)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Onde ver? Na vila da Camacha.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-7"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-7" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-7', 'list-7')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Desportos')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Desportos</span>
+                    <h2>Surf e Canyoning</h2>
+                    <p><strong>Resumo:</strong> Adrenalina em terra e mar.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Aula de Surf - 45€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Aula Surf', 45)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • É preciso experiência? Temos níveis para iniciantes.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-8"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-8" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-8', 'list-8')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Costa Norte')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://www.visitmadeira.com/media/0tcdok5z/ponta-delgada-madeira-1.jpg?width=1920&height=1080&rnd=133990554951270000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Região</span>
+                    <h2>Costa Norte Selvagem</h2>
+                    <p><strong>Resumo:</strong> Piscinas naturais e praias de areia preta.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Tour Porto Moniz - 45€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Tour Norte', 45)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Piscinas são pagas? Sim, uma taxa pequena em Porto Moniz.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-9"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-9" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-9', 'list-9')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Costa Sul')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://www.visitmadeira.com/media/ztyp3g3e/funchal-duarte-sol.jpg?rxy=0.5075461480249487,0.49179942597086546&width=1920&height=1080&rnd=134000074110600000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Região</span>
+                    <h2>Costa Sul Ensolarada</h2>
+                    <p><strong>Resumo:</strong> Vilas charmosas e mar calmo.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Barco Sunset - 30€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Barco Sul', 30)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Melhor pôr-do-sol? Na Ponta do Sol ou Jardim do Mar.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-10"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-10" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-10', 'list-10')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Porto Santo')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://www.visitmadeira.com/media/koedk1j3/ponta-dos-ferreiros-jacksongroves.jpg?width=1920&height=1080&rnd=133250814418330000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Região</span>
+                    <h2>Porto Santo: Areia de Ouro</h2>
+                    <p><strong>Resumo:</strong> 9km de praia paradisíaca.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>Ferry Lobo Marinho - 65€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Ferry PS', 65)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • Quanto tempo o ferry? Cerca de 2h15.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-11"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-11" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-11', 'list-11')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-post">
+                <button class="fav-post-btn" onclick="toggleFavorito(this, 'Guia Capital')">⭐</button>
+                <div class="blog-header-img" style="background-image: url('https://www.visitmadeira.com/media/wnal0seu/jardim-sta-luzia7-francisco-correia.jpg?width=1920&height=1080&rnd=133262274647700000');"></div>
+                <div class="blog-content">
+                    <span class="blog-tag">Região</span>
+                    <h2>Funchal: Coração da Ilha</h2>
+                    <p><strong>Resumo:</strong> História, jardins e modernidade.</p>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <span>City Tour - 15€</span>
+                            <button class="btn-card" style="width:auto; background:var(--primary); color:white; border:none; border-radius:5px;" onclick="adicionarAoRoteiro('Funchal Tour', 15)">🛒</button>
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        • O que ver? Mercado dos Lavradores e Zona Velha.
+                    </div>
+                    <div class="comment-section">
+                        <h4>Comentários</h4>
+                        <div class="comment-list" id="list-12"></div>
+                        <div class="comment-input-group">
+                            <input type="text" id="input-12" class="comment-input" placeholder="Comentar...">
+                            <button class="btn-comment" onclick="enviarComentario('input-12', 'list-12')">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="logo">
+                <span style="color: #c44536;">Madeira</span><span style="color: #2d5a27;">Explore</span>
+            </a>
+            <p>Descubra o melhor da ilha.</p>
+        </div>
+
+        <nav class="footer-nav">
+            <a href="index.html">Início</a>
+            <a href="#experiencias">Experiências</a>
+            <a href="#blog">Blog</a>
+            <a href="checkout.html">Meu Roteiro</a>
+        </nav>
+
+        <div class="footer-bottom">
+            &copy; 2026 MadeiraExplore. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/atividades.js"></script>
+
+<style>
+    .main-footer {
+        background-color: #ffffff;
+        padding: 40px 20px 20px;
+        border-top: 1px solid #eee;
+        margin-top: 50px;
+        transition: 0.3s;
+    }
+
+    /* Adaptação para Dark Mode */
+    body.dark-mode .main-footer {
+        background-color: #1a1a1a;
+        border-color: #333;
+        color: white;
+    }
+
+    .footer-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-logo { text-align: center; }
+    
+    .footer-logo p { 
+        font-size: 14px; 
+        color: #666; 
+        margin-top: 5px; 
+    }
+    body.dark-mode .footer-logo p { color: #aaa; }
+
+    .footer-nav {
+        display: flex;
+        gap: 25px;
+    }
+
+    .footer-nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+    body.dark-mode .footer-nav a { color: #eee; }
+
+    .footer-nav a:hover { color: #c44536; }
+
+    .footer-bottom {
+        font-size: 12px;
+        color: #999;
+        border-top: 1px solid #eee;
+        width: 100%;
+        padding-top: 20px;
+        text-align: center;
+    }
+    body.dark-mode .footer-bottom { border-color: #333; }
+
+    /* Responsivo para telemóveis */
+    @media (max-width: 600px) {
+        .footer-nav { flex-direction: column; align-items: center; gap: 10px; }
+    }
+</style>
+
+    
+
+    <script>
+        function enviarComentario(inputId, listId) {
+            const input = document.getElementById(inputId);
+            const lista = document.getElementById(listId);
+            if (input.value.trim() !== "") {
+                const p = document.createElement("p");
+                p.innerHTML = `<em>"${input.value}"</em> - Tu`;
+                lista.appendChild(p);
+                input.value = "";
+            }
+        }
+    </script>
+
+    <script src="main.js"></script>
+    <script src="atividades.js"></script>
+
+
+</body>
+</html>

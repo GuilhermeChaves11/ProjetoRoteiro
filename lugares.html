@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares | Madeira Explore</title>
+    <link rel="stylesheet" href="lugarestyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Madeira<span>Explore</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="lugares.html" class="active">Lugares</a></li>
+                <li><a href="atividades.html">Experiências</a></li>
+                <li><a href="blog.html">Inspiração de Viagem</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li class="nav-icons">
+                    <a href="#" id="fav-btn-nav">⭐ <span id="fav-count">0</span></a>
+                    <a href="#" id="cart-btn">🛒 <span id="cart-count">0</span></a>
+                </li>
+            </ul>
+            <div class="theme-toggle">
+                <button id="mode-btn">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>O Meu Roteiro</h3>
+            <span class="fechar-cart" id="close-cart">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="total-box">
+                <span>Total:</span>
+                <span id="cart-total">0,00€</span>
+            </div>
+            <button class="btn-card" style="background: var(--secondary); color: white;" onclick="window.location.href='checkout.html'">Finalizar Reserva</button>
+        </div>
+    </div>
+
+    <div id="fav-drawer" class="cart-drawer">
+        <div class="cart-header" style="background: var(--primary);">
+            <h3>Favoritos</h3>
+            <span class="fechar-cart" id="close-fav">&times;</span>
+        </div>
+        <div id="fav-items-list" class="cart-body"></div>
+    </div>
+
+    <header class="search-section">
+        <h1>Explorar a Ilha</h1>
+        <div class="search-container">
+            <input type="text" id="mainSearch" placeholder="Pesquisar lugar..." onkeyup="filtrar()">
+            <button class="btn-search">Pesquisar</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="regiao-bloco">
+            <div class="regiao-header"><span>Destaques</span><h2>Principais Atrações</h2></div>
+            <div class="lugar-card" onclick="abrir('det-ruivo')">
+                <div class="lugar-numero">01</div>
+                <div class="lugar-content"><h3>Pico do Ruivo</h3><p>O ponto mais alto da ilha acima das nuvens.</p></div>
+            </div>
+            <div class="lugar-card" onclick="abrir('det-cabogirao')">
+                <div class="lugar-numero">02</div>
+                <div class="lugar-content"><h3>Cabo Girão</h3><p>Miradouro suspenso com chão de vidro a 580m.</p></div>
+            </div>
+        </section>
+
+        <section class="regiao-bloco">
+            <div class="regiao-header"><span>Selvagem</span><h2>Costa Norte</h2></div>
+            <div class="lugar-card" onclick="abrir('det-moniz')">
+                <div class="lugar-numero">03</div>
+                <div class="lugar-content"><h3>Porto Moniz</h3><p>Piscinas naturais de rocha vulcânica.</p></div>
+            </div>
+        </section>
+
+        <section class="regiao-bloco">
+            <div class="regiao-header"><span>Sol</span><h2>Costa Sul</h2></div>
+            <div class="lugar-card" onclick="abrir('det-sol')">
+                <div class="lugar-numero">04</div>
+                <div class="lugar-content"><h3>Ponta do Sol</h3><p>A vila mais quente e charmosa da ilha.</p></div>
+            </div>
+        </section>
+
+        <section class="regiao-bloco">
+            <div class="regiao-header"><span>Ilha Dourada</span><h2>Porto Santo</h2></div>
+            <div class="lugar-card" onclick="abrir('det-psanto')">
+                <div class="lugar-numero">05</div>
+                <div class="lugar-content"><h3>Praia do Porto Santo</h3><p>9km de areia dourada terapêutica.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-container" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fechar()">&times;</span>
+            <div id="detalhes-list">
+                
+                <div id="det-ruivo" class="lugar-box" style="display:none">
+                    <h2>Pico do Ruivo</h2>
+                    <div class="detalhe-grid">
+                        <div class="col">
+                            <h3>✨ Destaques</h3><p>Vistas 360º, acima das nuvens, 1862m de altitude.</p>
+                            <h3>📝 Descrição</h3><p>Uma experiência única de montanha no coração da ilha.</p>
+                            <h3>🗺️ Itinerário</h3><p>Trilho da Achada do Teixeira até ao cume.</p>
+                        </div>
+                        <div class="col">
+                            <h3>✅ Incluído</h3><p>Acesso livre, abrigo de montanha próximo.</p>
+                            <h3>ℹ️ Informações</h3><p>Levar agasalho, calçado de trilho e água.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="add-cart" onclick="adicionarAoRoteiro('Pico do Ruivo', 0)">🛒 Adicionar ao Roteiro</button>
+                        <button class="add-fav" onclick="adicionarAosFavoritos('Pico do Ruivo')">⭐ Favorito</button>
+                    </div>
+                </div>
+
+                <div id="det-cabogirao" class="lugar-box" style="display:none">
+                    <h2>Cabo Girão</h2>
+                    <div class="detalhe-grid">
+                        <div class="col">
+                            <h3>✨ Destaques</h3><p>Skywalk de vidro, falésia a 580m de altura.</p>
+                            <h3>📝 Descrição</h3><p>Miradouro suspenso com vista para as fajãs e Funchal.</p>
+                        </div>
+                        <div class="col">
+                            <h3>ℹ️ Informações</h3><p>Acesso pago no local. Aberto todos os dias.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="add-cart" onclick="adicionarAoRoteiro('Cabo Girão', 2)">🛒 Adicionar ao Roteiro</button>
+                        <button class="add-fav" onclick="adicionarAosFavoritos('Cabo Girão')">⭐ Favorito</button>
+                    </div>
+                </div>
+
+                <div id="det-moniz" class="lugar-box" style="display:none">
+                    <h2>Ponta do Sol</h2>
+                    <div class="detalhe-grid">
+                        <div class="col">
+                            <h3>✨ Destaques</h3><p>Piscinas naturais vulcânicas únicas no mundo.</p>
+                            <h3>📝 Descrição</h3><p>Água salgada renovada pelo mar em rochas de lava.</p>
+                        </div>
+                        <div class="col">
+                            <h3>💡 Sugestão</h3><p>Visite cedo para evitar as multidões.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="add-cart" onclick="adicionarAoRoteiro('Porto Moniz', 3)">🛒 Adicionar ao Roteiro</button>
+                        <button class="add-fav" onclick="adicionarAosFavoritos('Porto Moniz')">⭐ Favorito</button>
+                    </div>
+                </div>
+
+                <div id="det-sol" class="lugar-box" style="display:none">
+    <h2>Ponta do Sol</h2>
+    <div class="detalhe-grid">
+        <div class="col">
+            <h3>✨ Destaques</h3><p>Vila mais quente da ilha, pôr-do-sol épico, arquitetura charmosa.</p>
+            <h3>📝 Descrição</h3><p>Uma vila pitoresca à beira-mar, famosa pelo seu microclima e tranquilidade.</p>
+            <h3>🗺️ Itinerário</h3><p>Passeio pela marginal, visita à ponte antiga e paragem na Cascata dos Anjos.</p>
+        </div>
+        <div class="col">
+            <h3>✅ Incluído</h3><p>Acesso à praia, wifi público na vila, estacionamento próximo.</p>
+            <h3>ℹ️ Informações</h3><p>Ideal para fins de tarde. Levar fato de banho e protetor solar.</p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="add-cart" onclick="adicionarAoRoteiro('Punta do Sol', 0)">🛒 Adicionar ao Roteiro</button>
+        <button class="add-fav" onclick="adicionarAosFavoritos('Punta do Sol')">⭐ Favorito</button>
+    </div>
+</div>
+
+<div id="det-psanto" class="lugar-box" style="display:none">
+    <h2>Praia do Porto Santo</h2>
+    <div class="detalhe-grid">
+        <div class="col">
+            <h3>✨ Destaques</h3><p>9km de areia dourada, águas cristalinas, propriedades terapêuticas.</p>
+            <h3>📝 Descrição</h3><p>Uma das melhores praias da Europa, perfeita para relaxar totalmente.</p>
+            <h3>🗺️ Itinerário</h3><p>Caminhada pela areia desde o cais até à Ponta da Calheta.</p>
+        </div>
+        <div class="col">
+            <h3>✅ Incluído</h3><p>Chuveiros públicos, áreas de descanso, mar calmo.</p>
+            <h3>ℹ️ Informações</h3><p>Apanhar o Ferry (Lobo Marinho) no Funchal para chegar à ilha.</p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="add-cart" onclick="adicionarAoRoteiro('Praia Porto Santo', 0)">🛒 Adicionar ao Roteiro</button>
+        <button class="add-fav" onclick="adicionarAosFavoritos('Praia Porto Santo')">⭐ Favorito</button>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="logo">
+                <span style="color: #c44536;">Madeira</span><span style="color: #2d5a27;">Explore</span>
+            </a>
+            <p>Descubra o melhor da ilha.</p>
+        </div>
+
+        <nav class="footer-nav">
+            <a href="index.html">Início</a>
+            <a href="#experiencias">Experiências</a>
+            <a href="#blog">Blog</a>
+            <a href="checkout.html">Meu Roteiro</a>
+        </nav>
+
+        <div class="footer-bottom">
+            &copy; 2026 MadeiraExplore. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<style>
+    .main-footer {
+        background-color: #ffffff;
+        padding: 40px 20px 20px;
+        border-top: 1px solid #eee;
+        margin-top: 50px;
+        transition: 0.3s;
+    }
+
+    /* Adaptação para Dark Mode */
+    body.dark-mode .main-footer {
+        background-color: #1a1a1a;
+        border-color: #333;
+        color: white;
+    }
+
+    .footer-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-logo { text-align: center; }
+    
+    .footer-logo p { 
+        font-size: 14px; 
+        color: #666; 
+        margin-top: 5px; 
+    }
+    body.dark-mode .footer-logo p { color: #aaa; }
+
+    .footer-nav {
+        display: flex;
+        gap: 25px;
+    }
+
+    .footer-nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+    body.dark-mode .footer-nav a { color: #eee; }
+
+    .footer-nav a:hover { color: #c44536; }
+
+    .footer-bottom {
+        font-size: 12px;
+        color: #999;
+        border-top: 1px solid #eee;
+        width: 100%;
+        padding-top: 20px;
+        text-align: center;
+    }
+    body.dark-mode .footer-bottom { border-color: #333; }
+
+    /* Responsivo para telemóveis */
+    @media (max-width: 600px) {
+        .footer-nav { flex-direction: column; align-items: center; gap: 10px; }
+    }
+</style>
+
+    <script src="main.js"></script>
+    <script src="lugares.js"></script>
+</body>
+</html>

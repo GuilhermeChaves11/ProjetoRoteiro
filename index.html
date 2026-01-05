@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madeira Explore | Marketplace de Turismo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Madeira<span>Explore</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="lugares.html">Lugares</a></li>
+                <li><a href="atividades.html">Experiências</a></li>
+                <li><a href="blog.html">Inspiração de Viagem</a></li>
+                <li><a href="perfil.html">Perfil</a></li> 
+            </ul>
+            <div class="theme-toggle">
+                <button id="mode-btn">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="cart-sidebar" class="modal" style="display: none; background: rgba(0,0,0,0.5);">
+        <div class="modal-content" style="margin-right: 0; margin-top: 0; height: 100vh; width: 300px; position: fixed; right: 0; border-radius: 0;">
+            <span class="fechar" onclick="document.getElementById('cart-sidebar').style.display='none'">&times;</span>
+            <h3>O Meu Roteiro</h3>
+            <hr style="margin: 15px 0; opacity: 0.2;">
+            <div id="cart-items">
+                <p style="text-align: center; color: gray;">O roteiro está vazio.</p>
+            </div>
+            <div style="position: absolute; bottom: 20px; width: 80%;">
+                <button class="btn-card" style="background: var(--secondary); color: white;" onclick="window.location.href='checkout.html'">Finalizar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay">
+                <h1>Explore o Coração do Atlântico</h1>
+                <p>Encontre atividades e lugares únicos guiados por locais.</p>
+                <div class="search-container">
+                    <input type="text" id="main-search" placeholder="Pesquisar atividades ou atrações...">
+                    <button onclick="pesquisar()">Pesquisar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="itinerario-box">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <span class="tag">Smart Tool</span>
+                    <h2 style="margin-top: 10px;">Planeie a sua estadia</h2>
+                    <p>Quantos dias vai ficar na Madeira?</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 30px;">
+                    <input type="number" id="dias-input" placeholder="Dias" min="1" max="5" style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; width: 100px;">
+                    <button onclick="gerarRoteiroAutomatico()" class="btn-card" style="width: auto; margin: 0; padding: 10px 30px; background: var(--dark); color: white;">Gerar Plano</button>
+                </div>
+
+                <div id="resultado-gerador" style="display: none;">
+                    <div id="lista-atividades-geradas" class="roteiro-grid">
+                        </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="button" class="btn-smart-add" onclick="adicionarPlanoAoCarrinho()">
+    🛒 Adicionar Plano ao Carrinho
+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="section-header">
+                <h2>Sugestões para Si</h2>
+                <p>O melhor da Madeira selecionado para a sua viagem.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://www.muchbetteradventures.com/magazine/content/images/2023/08/GettyImages-1187156412--1--1.jpg');"></div>
+                    <div class="card-content">
+                        <span class="tag">Natureza</span>
+                        <h3>Trilhos e Levadas</h3>
+                        <p>Explore a natureza da Laurissilva em trilhos icónicos e espetaculares.</p>
+                        <button class="btn-card" onclick="window.location.href='atividades.html'">Ver Atividades</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://media.istockphoto.com/id/1920374338/pt/foto/traditional-houses-on-madeira-during-a-sunny-day.jpg?s=612x612&w=0&k=20&c=oObYvevlR-AvRkiuP0sdJ4-7j9fZ8rJ7T_UF_jtixc0=');"></div>
+                    <div class="card-content">
+                        <span class="tag">Cultura</span>
+                        <h3>Cultura na Capital</h3>
+                        <p>Visite museus, o Mercado dos Lavradores e os Carros de Cesto.</p>
+                        <button class="btn-card" onclick="window.location.href='lugares.html'">Ver Atrações</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://visitmadeira.com/media/lvqpib25/vila-do-porto-santo1-ilhavis%C3%A3o-multimedia.jpg');"></div>
+                    <div class="card-content">
+                        <span class="tag">Praia</span>
+                        <h3>Porto Santo</h3>
+                        <p>9km de areia dourada com propriedades terapêuticas únicas.</p>
+                        <button class="btn-card" onclick="window.location.href='lugares.html'">Explorar Ilha</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="itinerario-box highlight-banner">
+                <div>
+                    <span class="tag">Destaque do Mês</span>
+                    <h3>Passeio de Jipe nas Montanhas</h3>
+                    <p>Descubra os segredos da encosta Norte num 4x4 com guia especializado.</p>
+                </div>
+                <button class="btn-card highlight-btn" onclick="window.location.href='atividades.html'">Saber Mais</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html" class="logo">
+                <span style="color: #c44536;">Madeira</span><span style="color: #2d5a27;">Explore</span>
+            </a>
+            <p>Descubra o melhor da ilha.</p>
+        </div>
+
+        <nav class="footer-nav">
+            <a href="index.html">Início</a>
+            <a href="#experiencias">Experiências</a>
+            <a href="#blog">Blog</a>
+            <a href="checkout.html">Meu Roteiro</a>
+        </nav>
+
+        <div class="footer-bottom">
+            &copy; 2026 MadeiraExplore. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<style>
+    .main-footer {
+        background-color: #ffffff;
+        padding: 40px 20px 20px;
+        border-top: 1px solid #eee;
+        margin-top: 50px;
+        transition: 0.3s;
+    }
+
+    /* Adaptação para Dark Mode */
+    body.dark-mode .main-footer {
+        background-color: #1a1a1a;
+        border-color: #333;
+        color: white;
+    }
+
+    .footer-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-logo { text-align: center; }
+    
+    .footer-logo p { 
+        font-size: 14px; 
+        color: #666; 
+        margin-top: 5px; 
+    }
+    body.dark-mode .footer-logo p { color: #aaa; }
+
+    .footer-nav {
+        display: flex;
+        gap: 25px;
+    }
+
+    .footer-nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+    body.dark-mode .footer-nav a { color: #eee; }
+
+    .footer-nav a:hover { color: #c44536; }
+
+    .footer-bottom {
+        font-size: 12px;
+        color: #999;
+        border-top: 1px solid #eee;
+        width: 100%;
+        padding-top: 20px;
+        text-align: center;
+    }
+    body.dark-mode .footer-bottom { border-color: #333; }
+
+    /* Responsivo para telemóveis */
+    @media (max-width: 600px) {
+        .footer-nav { flex-direction: column; align-items: center; gap: 10px; }
+    }
+</style>
+    
+    <script src="script.js"></script>
+</body>
+</html>

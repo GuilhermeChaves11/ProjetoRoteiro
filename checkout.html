@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Reserva | Madeira Explore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c63d2d;
+            --primary-hover: #a52d20;
+            --success: #10b981;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f1f5f9;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 0 24px; 
+            align-items: center; 
+        }
+        .logo { 
+            font-size: 1.3rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            text-decoration: none; 
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--success); }
+
+        /* Estrutura */
+        .main-content { 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 0 24px; 
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        /* Inputs */
+        .input-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+        .input-field {
+            width: 100%; padding: 14px 16px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-md); font-family: inherit; font-size: 0.95rem;
+            transition: all 0.2s ease; box-sizing: border-box; background: #fcfdfe;
+        }
+        .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(198, 61, 45, 0.1); }
+
+        /* Pagamento */
+        .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+        .method-option input { display: none; }
+        .method-box {
+            padding: 16px; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+            text-align: center; font-weight: 700; transition: 0.2s; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-muted);
+        }
+        .method-option input:checked + .method-box { border-color: var(--primary); color: var(--primary); background: #fffafa; }
+
+        .pay-btn {
+            width: 100%; background: var(--primary); color: white; border: none;
+            padding: 20px; border-radius: var(--radius-md); font-size: 1.05rem; 
+            font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .pay-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        /* Resumo */
+        .summary-item { display: flex; justify-content: space-between; padding: 12px 0; font-size: 0.9rem; border-bottom: 1px dashed var(--border); }
+        .total-row { display: flex; justify-content: space-between; margin-top: 20px; font-size: 1.25rem; font-weight: 800; }
+
+        /* Timeline */
+        .itinerary-section { grid-column: 1 / -1; margin-top: 20px; }
+        .timeline-wrapper { position: relative; padding-left: 60px; margin-top: 40px; }
+        .timeline-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--success), var(--border)); }
+        .event-node { display: flex; gap: 30px; margin-bottom: 48px; position: relative; }
+        .event-dot {
+            position: absolute; left: -44px; top: 4px; width: 16px; height: 16px; background: white;
+            border: 4px solid var(--success); border-radius: 50%; z-index: 2;
+        }
+        .event-node:not(.active) .event-dot { border-color: var(--border); }
+        .event-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; flex: 1; }
+        .event-node.active .event-card { border-left: 4px solid var(--success); box-shadow: var(--shadow-sm); }
+        .meta-box span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+        .meta-box p { margin: 0; font-size: 0.9rem; font-weight: 600; }
+
+        @media (max-width: 950px) {
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">Madeira<span>Explore</span></a>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">🔒 Ligação Segura SSL</div>
+    </div>
+</nav>
+
+<main class="main-content">
+    <section class="checkout-area">
+        <div class="card">
+            <h2>Finalizar Reserva</h2>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">Dados para emissão dos vouchers.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div>
+                    <label class="input-label">Nome Completo</label>
+                    <input type="text" id="name" class="input-field" placeholder="Ex: Maria Silva">
+                </div>
+                <div>
+                    <label class="input-label">Email</label>
+                    <input type="email" id="email" class="input-field" placeholder="maria@exemplo.com">
+                </div>
+            </div>
+
+            <h3 style="margin-top: 32px;">Pagamento</h3>
+            <div class="payment-methods">
+                <label class="method-option">
+                    <input type="radio" name="pay" checked>
+                    <div class="method-box"><span>💳</span> Cartão</div>
+                </label>
+                <label class="method-option">
+                    <input type="radio" name="pay">
+                    <div class="method-box"><span>📱</span> MB WAY</div>
+                </label>
+            </div>
+
+            <button class="pay-btn" onclick="finalizar()">Confirmar e Pagar <span id="btn-price">0.00€</span></button>
+        </div>
+    </section>
+
+    <aside>
+        <div class="card" style="padding: 24px;">
+            <h3>Resumo</h3>
+            <div id="resumo-lista"></div>
+            <div class="summary-item">
+                <span>Taxa de Reserva</span>
+                <span>2.50€</span>
+            </div>
+            <div class="total-row">
+                <span style="font-size: 0.9rem; color: var(--text-muted);">Total</span>
+                <span id="total-val">0.00€</span>
+            </div>
+        </div>
+    </aside>
+
+    <section class="itinerary-section">
+        <div class="card">
+            <h2>📅 O Seu Itinerário</h2>
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div id="timeline-content"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // CORREÇÃO: Chave mudada para 'r' para coincidir com o resto do site
+        const itens = JSON.parse(localStorage.getItem('r')) || [];
+        carregarTudo(itens);
+    });
+
+    function carregarTudo(itens) {
+        const resumoContainer = document.getElementById('resumo-lista');
+        const timelineContainer = document.getElementById('timeline-content');
+        let total = 0;
+
+        if (itens.length === 0) {
+            resumoContainer.innerHTML = "<p class='empty-msg'>Carrinho vazio.</p>";
+            timelineContainer.innerHTML = "<p>Adicione atividades no Blog ou Lugares.</p>";
+            return;
+        }
+
+        // Renderizar Itens e Timeline
+        resumoContainer.innerHTML = itens.map(item => {
+            total += item.preco;
+            return `<div class="summary-item"><span>${item.nome}</span><strong>${item.preco.toFixed(2)}€</strong></div>`;
+        }).join('');
+
+        timelineContainer.innerHTML = itens.map((item, index) => {
+            const data = new Date();
+            data.setDate(data.getDate() + index + 1);
+            const dataStr = data.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' });
+            
+            return `
+                <div class="event-node ${index === 0 ? 'active' : ''}">
+                    <div class="event-dot"></div>
+                    <div class="event-card">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                            <h4 style="margin:0;">${item.nome}</h4>
+                            <span style="color:var(--text-muted); font-size:0.8rem;">${dataStr} • 09:30</span>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div class="meta-box"><span>Encontro</span><p>Marina do Funchal</p></div>
+                            <div class="meta-box"><span>Duração</span><p>~ 4 Horas</p></div>
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+
+        const final = total + 2.5;
+        document.getElementById('total-val').innerText = final.toFixed(2) + "€";
+        document.getElementById('btn-price').innerText = final.toFixed(2) + "€";
+    }
+
+    function finalizar() {
+        if(!document.getElementById('name').value) { alert("Indique o seu nome."); return; }
+        const btn = document.querySelector('.pay-btn');
+        btn.innerText = "⏳ A processar...";
+        setTimeout(() => {
+            alert("✨ Reserva confirmada! Verifique o seu email.");
+            localStorage.removeItem('r');
+            window.location.href = "index.html";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
